@@ -23,8 +23,10 @@ MODEL_PATH = os.path.join(PARENT_DIR, "weights", "best.pt")
 model = YOLO(MODEL_PATH)
 
 def evaluate_waste(image_path):
-    results = model.predict(source=image_path, conf=0.2)
+    results = model.predict(source=image_path, conf=0.2 , save=True,  project=os.path.join(BASE_DIR, "detections"))
     detections = []
+
+    result_path = results[0].save_dir + "/" + os.path.basename(image_path)
 
     for r in results:
         for box in r.boxes:
