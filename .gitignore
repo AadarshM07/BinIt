@@ -209,3 +209,4 @@ __marimo__/
 #files
 
 backend/uploads/
+backend/detections/ 
