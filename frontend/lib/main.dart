@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/auth/auth_page.dart';
-import 'package:frontend/pages/campaigns.dart';
+import 'package:frontend/pages/campaign/campaigns.dart';
 import 'package:frontend/pages/onboarding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
