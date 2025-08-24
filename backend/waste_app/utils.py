@@ -13,9 +13,14 @@ WASTE_POINTS = {
 }
 
 from ultralytics import YOLO
+import os
 
-model_path ="/home/aadarsh/icsrf/model-waste-detection/weights/best.pt"
-model = YOLO(model_path)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PARENT_DIR = os.path.dirname(BASE_DIR)
+
+MODEL_PATH = os.path.join(PARENT_DIR, "weights", "best.pt")
+
+model = YOLO(MODEL_PATH)
 
 def evaluate_waste(image_path):
     results = model.predict(source=image_path, conf=0.2)
