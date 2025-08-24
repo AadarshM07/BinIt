@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/auth/auth_page.dart';
+import 'package:frontend/pages/campaigns.dart';
 import 'package:frontend/pages/onboarding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,7 +17,7 @@ class MainApp extends StatefulWidget {
 
 class _MainAppState extends State<MainApp> {
   bool onboarding = false;
-
+  bool isAuthenticated = false;
   @override
   void initState() {
     super.initState();
@@ -37,14 +38,23 @@ class _MainAppState extends State<MainApp> {
       onboarding = true;
     });
   }
+  void _onAuthenticated() {
+    setState(() {
+      isAuthenticated = true;
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: onboarding
-          ? const AuthPage()
-          : OnboardingScreen(onComplete: _completeOnboarding),
+    home: !isAuthenticated
+    ? onboarding
+        ? AuthPage(onAuthenticated: _onAuthenticated)
+        : OnboardingScreen(onComplete: _completeOnboarding)
+    : Campaigns(),
+
     );
   }
 }
