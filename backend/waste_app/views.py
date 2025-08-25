@@ -6,6 +6,7 @@ from django.core.files.storage import default_storage
 from .utils import evaluate_waste
 from .models import WasteRecord
 import tempfile
+import base64
 import os
 
 class WasteDetectionView(APIView):
@@ -69,12 +70,17 @@ class WasteRecords(APIView):
         records = WasteRecord.objects.all().order_by('-created_at')
         data = []
         for record in records:
+            image_base64 = None
+            if record.image_blob:
+                image_base64 = base64.b64encode(record.image_blob).decode('utf-8')
+
             data.append({
                 "id": record.id,
                 "description": record.description,
                 "metrics": record.metrics,
                 "latitude": record.latitude,
                 "longitude": record.longitude,
-                "created_at": record.created_at
+                "created_at": record.created_at,
+                "image": image_base64
             })
         return Response(data, status=status.HTTP_200_OK)
