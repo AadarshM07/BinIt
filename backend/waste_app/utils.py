@@ -53,3 +53,14 @@ def evaluate_waste(image_path):
 
     return {"points": total_points, "category_percent": category_percent, "detections": detections}
 
+
+
+def calculate_cleanliness_score(original_metrics, cleaned_metrics):
+    original_points = original_metrics['points']
+    cleaned_points = cleaned_metrics['points']
+    if cleaned_points >= original_points:
+        return 0
+ 
+    score_left = original_points - cleaned_points
+
+    return round(score_left, 2)
