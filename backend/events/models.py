@@ -12,3 +12,4 @@ class Event(models.Model):
     accuracy = models.DecimalField()
     start_date = models.DateTimeField()
     end_date = models.DateTimeField()
+    cover = models.ImageField()
