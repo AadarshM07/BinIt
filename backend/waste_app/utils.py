@@ -26,7 +26,7 @@ def evaluate_waste(image_path):
     results = model.predict(source=image_path, conf=0.2 , save=True,  project=os.path.join(BASE_DIR, "detections"))
     detections = []
 
-    result_path = results[0].save_dir + "/" + os.path.basename(image_path)
+    results[0].save_dir + "/" + os.path.basename(image_path)
 
     for r in results:
         for box in r.boxes:
@@ -52,3 +52,4 @@ def evaluate_waste(image_path):
     category_percent = {k: (v/total_items)*100 if total_items else 0 for k,v in category_count.items()}
 
     return {"points": total_points, "category_percent": category_percent, "detections": detections}
+
