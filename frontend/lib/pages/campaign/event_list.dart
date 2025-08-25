@@ -3,14 +3,14 @@ import 'package:frontend/pages/campaign/cards/EventCard.dart';
 import 'package:frontend/pages/campaign/cards/upcoming_Events.dart';
 class EventsListPage extends StatelessWidget {
   final String title;
-  final List<EventBase> events;
-  final bool forUpcoming;
+  final List<Event> events;
+  final String type;
 
   const EventsListPage({
     super.key,
     required this.title,
     required this.events,
-    required this.forUpcoming,
+    required this.type,
   });
 
   @override
@@ -50,7 +50,7 @@ class EventsListPage extends StatelessWidget {
       body: events.isEmpty
           ? Center(
               child: Text(
-                forUpcoming ? 'No upcoming events found.' : 'No nearby events found.',
+                'No $type events found.',
                 style: TextStyle(color: Colors.grey[600], fontSize: 16),
               ),
             )
@@ -64,7 +64,7 @@ class EventsListPage extends StatelessWidget {
                   child: SizedBox(
                     width: double.infinity,
                     height: 255,
-                    child: EventCard(event:event),
+                    child: EventCard(event:event, type: type ,),
                   ),
                 );
               },

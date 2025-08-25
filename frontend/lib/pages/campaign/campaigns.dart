@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/pages/campaign/cards/upcoming_Events.dart';
 import 'package:frontend/pages/campaign/cards/majorEvents.dart';
+import 'package:frontend/pages/campaign/grid_viewer.dart';
 
 import 'package:frontend/pages/leaderboardPage.dart';
 import 'package:frontend/pages/profile.dart';
 import 'dart:async';
 import 'package:frontend/pages/rewards.dart';
-
 
 // --- Main App Shell with Bottom Navigation ---
 class Campaigns extends StatefulWidget {
@@ -36,9 +36,7 @@ class _CampaignsState extends State<Campaigns> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: _widgetOptions.elementAt(_selectedIndex),
-      ),
+      body: Center(child: _widgetOptions.elementAt(_selectedIndex)),
       bottomNavigationBar: _buildBottomNavigation(),
     );
   }
@@ -98,9 +96,11 @@ class EventsPage extends StatefulWidget {
   State<EventsPage> createState() => _EventsPageState();
 }
 
-class _EventsPageState extends State<EventsPage> with SingleTickerProviderStateMixin {
+class _EventsPageState extends State<EventsPage>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
+  String _searchQuery = "";
   late PageController _majorEventsPageController;
   late Timer _autoScrollTimer;
   int _currentMajorEventIndex = 0;
@@ -109,27 +109,29 @@ class _EventsPageState extends State<EventsPage> with SingleTickerProviderStateM
   final List<MajorEvent> majorEvents = [
     MajorEvent(
       title: 'Yamuna Clean Drive',
-      description: 'Join together in saving our planet by organizing and participating in local clean drive.',
+      description:
+          'Join together in saving our planet by organizing and participating in local clean drive.',
       location: 'Delhi',
       participantCount: '500+',
       imageGradient: [Colors.green[300]!, Colors.green[600]!],
     ),
     MajorEvent(
       title: 'Beach Cleanup Drive',
-      description: 'Help clean our beautiful beaches and protect marine life from pollution.',
+      description:
+          'Help clean our beautiful beaches and protect marine life from pollution.',
       location: 'Mumbai',
       participantCount: '750+',
       imageGradient: [Colors.blue[300]!, Colors.blue[600]!],
     ),
     MajorEvent(
       title: 'Forest Conservation',
-      description: 'Participate in tree planting and forest conservation activities.',
+      description:
+          'Participate in tree planting and forest conservation activities.',
       location: 'Bangalore',
       participantCount: '300+',
       imageGradient: [Colors.teal[300]!, Colors.teal[600]!],
     ),
   ];
-
 
   @override
   void initState() {
@@ -138,10 +140,9 @@ class _EventsPageState extends State<EventsPage> with SingleTickerProviderStateM
       duration: const Duration(milliseconds: 1200),
       vsync: this,
     );
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeInOut,
-    ));
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
+    );
 
     _majorEventsPageController = PageController();
     _startAutoScroll();
@@ -151,7 +152,8 @@ class _EventsPageState extends State<EventsPage> with SingleTickerProviderStateM
   void _startAutoScroll() {
     _autoScrollTimer = Timer.periodic(const Duration(seconds: 4), (timer) {
       if (!mounted || !_majorEventsPageController.hasClients) return;
-      _currentMajorEventIndex = (_currentMajorEventIndex + 1) % majorEvents.length;
+      _currentMajorEventIndex =
+          (_currentMajorEventIndex + 1) % majorEvents.length;
       _majorEventsPageController.animateToPage(
         _currentMajorEventIndex,
         duration: const Duration(milliseconds: 500),
@@ -177,54 +179,62 @@ class _EventsPageState extends State<EventsPage> with SingleTickerProviderStateM
     _autoScrollTimer.cancel();
     super.dispose();
   }
-@override
-Widget build(BuildContext context) {
-  return Scaffold(
-    backgroundColor: Colors.grey[50],
-    body: SafeArea(
-      child: FadeTransition(
-        opacity: _fadeAnimation,
-        child: Column(
-          children: [
-            _buildHeader(),
-            Expanded(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 20),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: MajorEventsSection(
-                        majorEvents: majorEvents,
-                        currentIndex: _currentMajorEventIndex,
-                        pageController: _majorEventsPageController,
-                        onNavigate: _navigateToMajorEvent,
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.grey[50],
+      body: SafeArea(
+        child: FadeTransition(
+          opacity: _fadeAnimation,
+          child: Column(
+            children: [
+              _buildHeader(),
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 20),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: MajorEventsSection(
+                          majorEvents: majorEvents,
+                          currentIndex: _currentMajorEventIndex,
+                          pageController: _majorEventsPageController,
+                          onNavigate: _navigateToMajorEvent,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 32),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Events(forUpcomingEvents: true),
-                    ),
-                    const SizedBox(height: 32),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Events(forUpcomingEvents: false),
-                    ),
-                    const SizedBox(height: 24),
-                  ],
+                      const SizedBox(height: 32),
+                      if (_searchQuery.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: EventsGrid(searchQuery: _searchQuery),
+                        )
+                      else ...[
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Events(type: "upcoming"),
+                        ),
+                        const SizedBox(height: 32),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Events(type: "nearby"),
+                        ),
+                      ],
+
+                      const SizedBox(height: 24),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
-}
-
+    );
+  }
 
   Widget _buildHeader() {
     return Container(
@@ -244,8 +254,15 @@ Widget build(BuildContext context) {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Image.asset("assets/icons/BinIt.png", width: 50, height: 50,),
-              const Text('BINIT', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87)),
+              Image.asset("assets/icons/BinIt.png", width: 50, height: 50),
+              const Text(
+                'BINIT',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
               const Spacer(),
               // --- FIX: Using Wrap to prevent overflow on small screens ---
               Wrap(
@@ -262,13 +279,32 @@ Widget build(BuildContext context) {
           ),
           const SizedBox(height: 16),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(25)),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.grey[100],
+              borderRadius: BorderRadius.circular(25),
+            ),
             child: Row(
               children: [
                 Icon(Icons.search, color: Colors.grey[500]),
                 const SizedBox(width: 12),
-                Expanded(child: Text('Search Events', style: TextStyle(color: Colors.grey[500], fontSize: 16))),
+                Expanded(
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: 'Search Events',
+                      border: InputBorder.none,
+                      hintStyle: TextStyle(
+                        color: Colors.grey[500],
+                        fontSize: 16,
+                      ),
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        _searchQuery = value.trim().toLowerCase();
+                      });
+                    },
+                  ),
+                ),
                 Icon(Icons.tune, color: Colors.grey[500]),
               ],
             ),
@@ -290,14 +326,16 @@ Widget build(BuildContext context) {
         children: [
           Icon(icon, size: 16, color: Colors.grey[600]),
           const SizedBox(width: 4),
-          Text(label, style: TextStyle(color: Colors.grey[600], fontSize: 12, fontWeight: FontWeight.w600)),
+          Text(
+            label,
+            style: TextStyle(
+              color: Colors.grey[600],
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );
   }
-
-
 }
-
-
-

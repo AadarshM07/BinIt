@@ -1,12 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/pages/campaign/cards/upcoming_Events.dart';
+import 'package:intl/intl.dart';
 import 'package:frontend/pages/campaign/view_details.dart';
-// this imports EventBase, NearbyEvent, UpcomingEvent
+import 'package:frontend/pages/campaign/cards/upcoming_Events.dart';
 
 class EventCard extends StatelessWidget {
-  final EventBase event;
+  final Event event;
+  final String type; // "upcoming" or "nearby"
 
-  const EventCard({super.key, required this.event});
+  const EventCard({
+    super.key,
+    required this.event,
+    required this.type,
+  });
+
+  // Formatters
+  String getFormattedDate(DateTime date) {
+    return DateFormat("dd MMM yyyy").format(date);
+  }
+
+  String getFormattedTime(DateTime date) {
+    return DateFormat("hh:mm a").format(date);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,14 +75,10 @@ class EventCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    Icon(
-                      Icons.calendar_today,
-                      size: 12,
-                      color: Colors.grey[600],
-                    ),
+                    Icon(Icons.calendar_today, size: 12, color: Colors.grey[600]),
                     const SizedBox(width: 4),
                     Text(
-                      event.date,
+                      getFormattedDate(event.startDate),
                       style: TextStyle(fontSize: 11, color: Colors.grey[600]),
                     ),
                   ],
@@ -79,25 +89,29 @@ class EventCard extends StatelessWidget {
                     Icon(Icons.access_time, size: 12, color: Colors.grey[600]),
                     const SizedBox(width: 4),
                     Text(
-                      event.time,
+                      "${getFormattedTime(event.startDate)} - ${getFormattedTime(event.endDate)}",
                       style: TextStyle(fontSize: 11, color: Colors.grey[600]),
                     ),
                   ],
                 ),
-                if (event.volunteerCount != null) ...[
+
+                // ✅ Show extra info based on type
+                if (type == "upcoming" && event.volunteerCount != null) ...[
                   const SizedBox(height: 8),
                   Text(
                     '${event.volunteerCount} volunteers',
                     style: TextStyle(fontSize: 10, color: Colors.grey[500]),
                   ),
                 ],
-                if (event.distance != null) ...[
+
+                if (type == "nearby" && event.distance != null) ...[
                   const SizedBox(height: 8),
                   Text(
-                    event.distance!,
+                    "${event.distance!.toStringAsFixed(1)} km away",
                     style: TextStyle(fontSize: 10, color: Colors.grey[500]),
                   ),
                 ],
+
                 const SizedBox(height: 12),
                 SizedBox(
                   width: double.infinity,
@@ -107,30 +121,24 @@ class EventCard extends StatelessWidget {
                       Navigator.of(context).push(
                         PageRouteBuilder(
                           transitionDuration: const Duration(milliseconds: 700),
-                          pageBuilder:
-                              (context, animation, secondaryAnimation) =>
-                                  EventDetailsPage(event: event),
-                          transitionsBuilder:
-                              (context, animation, secondaryAnimation, child) {
-                                // Springy slide-in from the right
-                                final curvedAnimation = CurvedAnimation(
-                                  parent: animation,
-                                  curve: Curves.fastEaseInToSlowEaseOut,
-                                );
+                          pageBuilder: (context, animation, secondaryAnimation) =>
+                              EventDetailsPage(event: event),
+                          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                            final curvedAnimation = CurvedAnimation(
+                              parent: animation,
+                              curve: Curves.fastEaseInToSlowEaseOut,
+                            );
 
-                                final offsetAnimation = Tween<Offset>(
-                                  begin: const Offset(
-                                    1.0,
-                                    0.0,
-                                  ), // start fully offscreen right
-                                  end: Offset.zero, // end at normal position
-                                ).animate(curvedAnimation);
+                            final offsetAnimation = Tween<Offset>(
+                              begin: const Offset(1.0, 0.0),
+                              end: Offset.zero,
+                            ).animate(curvedAnimation);
 
-                                return SlideTransition(
-                                  position: offsetAnimation,
-                                  child: child,
-                                );
-                              },
+                            return SlideTransition(
+                              position: offsetAnimation,
+                              child: child,
+                            );
+                          },
                         ),
                       );
                     },
@@ -142,7 +150,9 @@ class EventCard extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      event.isActive ? 'Join Now!' : 'View Details',
+                      type == "upcoming"
+                          ? (event.isActive == true ? 'Join Now!' : 'Closed')
+                          : 'View Details',
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
