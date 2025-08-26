@@ -30,7 +30,7 @@ def reward_details(request):
             'name': reward.name,
             'description': reward.description,
             'price': reward.price,
-            'cover': reward.cover,
+            'cover': reward.photo.url,
             'sponsor': reward.sponsor
         }
         return JsonResponse({'success': reward_data}, 200)

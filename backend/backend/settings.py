@@ -38,16 +38,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-<<<<<<< HEAD
     'rest_framework',
     'waste_app',
-=======
     "django.contrib.gis",
     "users",
-    "trash",
     "shop",
     "events",
->>>>>>> c568773 (feat: add Event database model)
 ]
 
 MIDDLEWARE = [
@@ -135,3 +131,7 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# For hosting images
+MEDIA_ROOT = os.path.join(BASE_DIR, 'uploaded_files')
+MEDIA_URL = os.getenv("MEDIA_URL")
