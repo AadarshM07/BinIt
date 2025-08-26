@@ -66,7 +66,7 @@ def event_details(request):
             'start_date': event.start_date,
             'distance': random.randint(1,100)*100,
             'end_date': event.end_date,
-            'cover': event.photo.url,
+            'cover': event.cover.url,
             'members': [member.username for member in event.members.all()]
         }
     return JsonResponse({'events': event_data}, 200)
