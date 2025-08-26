@@ -5,8 +5,9 @@ import 'package:frontend/pages/campaign/grid_viewer.dart';
 
 import 'package:frontend/pages/leaderboardPage.dart';
 import 'package:frontend/pages/profile.dart';
+import 'package:frontend/pages/rewards/rewardList.dart';
 import 'dart:async';
-import 'package:frontend/pages/rewards.dart';
+import 'package:frontend/pages/rewards/rewards.dart';
 
 // --- Main App Shell with Bottom Navigation ---
 class Campaigns extends StatefulWidget {
@@ -23,7 +24,7 @@ class _CampaignsState extends State<Campaigns> {
   static final List<Widget> _widgetOptions = <Widget>[
     const EventsPage(), // The main page with all the events
     const LeaderboardPage(), // Placeholder page
-    const RewardsPage(), // Placeholder page
+    RewardsPage(), // Placeholder page
     const ProfilePage(), // Placeholder page
   ];
 
@@ -216,6 +217,10 @@ class _EventsPageState extends State<EventsPage>
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Events(type: "upcoming"),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: RewardsList(),
                         ),
                         const SizedBox(height: 32),
                         Padding(
