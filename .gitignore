@@ -213,3 +213,8 @@ backend/*/migrations
 #files
 backend/uploads/
 backend/detections/ 
+#db
+db.sqlite3
+
+#migrations
+*/*/migrations/*
