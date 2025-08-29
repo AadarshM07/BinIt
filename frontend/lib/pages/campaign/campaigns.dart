@@ -5,6 +5,7 @@ import 'package:frontend/pages/campaign/grid_viewer.dart';
 
 import 'package:frontend/pages/leaderboardPage.dart';
 import 'package:frontend/pages/profile.dart';
+import 'package:frontend/pages/map/map_page.dart';
 import 'dart:async';
 import 'package:frontend/pages/rewards.dart';
 
@@ -21,6 +22,7 @@ class _CampaignsState extends State<Campaigns> {
 
   // --- NEW: List of pages for the Bottom Navigation Bar ---
   static final List<Widget> _widgetOptions = <Widget>[
+    const MapPage(),
     const EventsPage(), // The main page with all the events
     const LeaderboardPage(), // Placeholder page
     const RewardsPage(), // Placeholder page

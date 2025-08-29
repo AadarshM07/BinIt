@@ -10,6 +10,7 @@ class WasteRecord(models.Model):
     latitude = models.TextField(null=False, blank=False)
     longitude = models.TextField(null=False, blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
+    completed = models.BooleanField(default=False)
 
     def __str__(self):
         return f"Record {self.id} - {self.description or 'No description'}"

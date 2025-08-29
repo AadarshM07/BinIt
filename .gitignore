@@ -210,3 +210,5 @@ __marimo__/
 
 backend/uploads/
 backend/detections/ 
+
+shell.nix

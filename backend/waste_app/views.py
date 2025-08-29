@@ -77,16 +77,16 @@ class WasteRecords(APIView):
             image_base64 = None
             if record.image_blob:
                 image_base64 = base64.b64encode(record.image_blob).decode('utf-8')
-
-            data.append({
-                "id": record.id,
-                "description": record.description,
-                "metrics": record.metrics,
-                "latitude": record.latitude,
-                "longitude": record.longitude,
-                "created_at": record.created_at,
-                "image": image_base64
-            })
+            if not record.completed and record.metrics["points"] != 0:
+                data.append({
+                    "id": record.id,
+                    "description": record.description,
+                    "metrics": record.metrics,
+                    "latitude": record.latitude,
+                    "longitude": record.longitude,
+                    "created_at": record.created_at,
+                    "image": image_base64
+                })
         return Response(data, status=status.HTTP_200_OK)
 
 class WasteEvaluate(APIView):
@@ -121,6 +121,7 @@ class WasteEvaluate(APIView):
         score_percent = calculate_cleanliness_score(original_metrics, cleaned_metrics)
 
         record.metrics = cleaned_metrics
+        record.completed  = True
         record.save()
 
         return Response({
