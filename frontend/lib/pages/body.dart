@@ -3,6 +3,8 @@ import 'package:frontend/pages/campaign/events.dart';
 import 'package:frontend/pages/leaderboardPage.dart';
 import 'package:frontend/pages/profile/profile.dart';
 import 'package:frontend/pages/rewards/rewards.dart';
+import 'package:frontend/pages/map/map_page.dart';
+
 
 // --- Main App Shell with Bottom Navigation ---
 class Campaigns extends StatefulWidget {
@@ -50,9 +52,8 @@ class _CampaignsState extends State<Campaigns> {
   Widget build(BuildContext context) {
     // ✅ Must be inside build so it can use `_user`
     final List<Widget> widgetOptions = <Widget>[
+      MapPage(),
       EventsPage(userPoints: userPoints,),
-      const LeaderboardPage(),
-      //TODO: Change it to map page
       const LeaderboardPage(),
       RewardsPage(userPoints: userPoints,updateUserPoints: updateUserPoints,),
       ProfilePage(user: _user),
@@ -86,6 +87,11 @@ class _CampaignsState extends State<Campaigns> {
         elevation: 0,
         items: const [
           BottomNavigationBarItem(
+            icon: Icon(Icons.map_outlined),
+            activeIcon: Icon(Icons.map),
+            label: 'Map',
+          ),
+          BottomNavigationBarItem(
             icon: Icon(Icons.event_note_outlined),
             activeIcon: Icon(Icons.event_note),
             label: 'Events',
@@ -94,11 +100,6 @@ class _CampaignsState extends State<Campaigns> {
             icon: Icon(Icons.leaderboard_outlined),
             activeIcon: Icon(Icons.leaderboard),
             label: 'Leaderboard',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.map_outlined),
-            activeIcon: Icon(Icons.map),
-            label: 'Map',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.flash_on_outlined),
