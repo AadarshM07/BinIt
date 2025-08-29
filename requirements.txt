@@ -10,3 +10,4 @@ Django
 djangorestframework
 sqlparse
 urllib3
+gdal
