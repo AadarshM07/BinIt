@@ -107,45 +107,15 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
     });
   }
 
-  void _onNavItemSelected(int index) {
-    if (index == _selectedNavIndex) return;
-
-    setState(() {
-      _selectedNavIndex = index;
-    });
-
-    // Navigation 
-    switch (index) {
-      case 0:
-        // Maps page
-        print("Navigate to Maps page");
-        break;
-      case 1:
-        // Leaderboard page (current)
-        print("Already on Leaderboard page");
-        break;
-      case 2:
-        // Rewards page
-        print("Navigate to Rewards page");
-        break;
-      case 3:
-        // Profile page
-        print("Navigate to Profile page");
-        break;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        leading: Image.asset("assets/icons/BinIt.png"),
         title: const Text(
           'Leaderboard',
           style: TextStyle(
@@ -154,7 +124,6 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
             color: Colors.black,
           ),
         ),
-        centerTitle: true,
       ),
       body: Column(
         children: [

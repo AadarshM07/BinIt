@@ -3,6 +3,7 @@ import 'package:frontend/pages/campaign/cards/majorEvents.dart';
 import 'dart:async';
 import 'package:frontend/pages/campaign/cards/EventBuilder.dart';
 import 'package:frontend/pages/campaign/grid_viewer.dart';
+import 'package:frontend/pages/campaign/quiz/quizBuilder.dart';
 import 'package:frontend/pages/rewards/rewardList.dart';
 
 
@@ -139,6 +140,11 @@ class _EventsPageState extends State<EventsPage>
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: RewardsList(),
+                        ),
+                        const SizedBox(height: 32),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Quizzes(),
                         ),
                         const SizedBox(height: 32),
                         Padding(
