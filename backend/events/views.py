@@ -41,6 +41,10 @@ def events_list():
     events_data = [
         {
             'title': event.title,
+            'description': event.description,
+            'sponsored_by': event.sponsored_by.name,
+            'cover_url': event.cover.url,
+            'distance': random.randint(1,100)*100,
             'latitude': event.latitude,
             'longitude': event.longitude,
             'accuracy': event.accuracy,
@@ -49,26 +53,6 @@ def events_list():
         } for event in events
     ]
     return JsonResponse({'events': events_data}, 200)
-
-def event_details(request):
-    data = json.loads(request)
-    event = Event.objects.get(title = data['title'])
-    if event is None:
-        return JsonResponse({'error': 'Event not found'}, 404)
-    event_data = {
-            'title': event.title,
-            'description': event.description,
-            'sponsored_by': [sponsor.name for sponsor in event.sponsored_by.all()],
-            'latitude': event.latitude,
-            'longitude': event.longitude,
-            'accuracy': event.accuracy,
-            'start_date': event.start_date,
-            'distance': random.randint(1,100)*100,
-            'end_date': event.end_date,
-            'cover': event.cover.url,
-            'members': [member.username for member in event.members.all()]
-        }
-    return JsonResponse({'events': event_data}, 200)
 
 def event_leaderboard():
     pass
