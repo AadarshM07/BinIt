@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../organization/org_auth.dart';
 
 class SignInPage extends StatefulWidget {
   final void Function()? onTap;
@@ -84,18 +85,38 @@ class _SignInPageState extends State<SignInPage> {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        flexibleSpace: Row(
-          children: [
-            Image.asset('assets/icons/BinIt.png'),
-            Text("BinIt",style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 20
-            ),)
-          ],
+  flexibleSpace: Row(
+    children: [
+      Image.asset('assets/icons/BinIt.png'),
+      Text("BinIt",style: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 20
+      ),)
+    ],
+  ),
+  backgroundColor: Colors.transparent,
+  elevation: 0,
+  actions: [
+    TextButton(
+     onPressed: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const OrganizationLoginPage(),
+    ),
+  );
+},
+
+      child: const Text(
+        'Organization Login',
+        style: TextStyle(
+          color: Colors.green,
+          fontWeight: FontWeight.w600,
         ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
       ),
+    ),
+  ],
+),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
