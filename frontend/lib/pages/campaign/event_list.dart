@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/pages/campaign/cards/EventCard.dart';
-import 'package:frontend/pages/campaign/cards/upcoming_Events.dart';
+import 'package:frontend/pages/campaign/cards/EventBuilder.dart';
 class EventsListPage extends StatelessWidget {
   final String title;
   final List<Event> events;
