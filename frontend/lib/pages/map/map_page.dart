@@ -23,7 +23,7 @@ class _MapPageState extends State<MapPage> {
   LatLng? _currentPosition;
   bool _isLoadingLocation = true;
   String _locationErrorMessage = '';
-  String _selectedTileLayer = 'OpenStreetMap';
+  String _selectedTileLayer = 'ESRI Satellite';
   bool _isMapReady = false;
   bool _isDarkMode = false;
   
