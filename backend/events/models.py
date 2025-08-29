@@ -7,9 +7,9 @@ class Event(models.Model):
     description = models.TextField()
     members = models.ManyToManyField("users.User", null=True, blank=True)
     sponsored_by = models.ManyToManyField("users.User")
-    latitude = models.DecimalField()
-    longitude = models.DecimalField()
-    accuracy = models.DecimalField()
+    latitude = models.DecimalField(decimal_places=6, max_digits=15) # decimal places might need changing
+    longitude = models.DecimalField(decimal_places=6, max_digits=15)
+    accuracy = models.DecimalField(decimal_places=6, max_digits=15)
     start_date = models.DateTimeField()
     end_date = models.DateTimeField()
     cover = models.ImageField(upload_to='event_cover/')
