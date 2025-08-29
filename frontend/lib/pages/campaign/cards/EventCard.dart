@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:frontend/pages/campaign/view_details.dart';
-import 'package:frontend/pages/campaign/cards/upcoming_Events.dart';
+import 'package:frontend/pages/campaign/cards/EventBuilder.dart';
 
 class EventCard extends StatelessWidget {
   final Event event;
@@ -25,7 +25,7 @@ class EventCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 160,
+      width: 180,
       margin: const EdgeInsets.only(right: 16),
       decoration: BoxDecoration(
         color: Colors.white,

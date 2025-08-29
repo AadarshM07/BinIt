@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/pages/campaign/cards/EventCard.dart';
-import 'package:frontend/pages/campaign/cards/upcoming_Events.dart';
+import 'package:frontend/pages/campaign/cards/EventBuilder.dart';
 class EventsGrid extends StatelessWidget {
   final String searchQuery;
   EventsGrid({super.key, required this.searchQuery});

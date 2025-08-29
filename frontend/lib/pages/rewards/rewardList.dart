@@ -68,89 +68,86 @@ class RewardsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // --- Section Title ---
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                "Available Rewards",
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // --- Section Title ---
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              "Available Rewards",
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+    
+        allRewards.isEmpty
+            ? Container(
+                height: 100,
+                alignment: Alignment.center,
+                child: Text(
+                  'No rewards available.',
+                  style: TextStyle(color: Colors.grey[600], fontSize: 16),
+                ),
+              )
+            : SizedBox(
+                height: 225,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: allRewards.length,
+                  itemBuilder: (context, index) {
+                    final reward = allRewards[index];
+                    return RewardCard(
+                      reward: reward,
+                      userPoints: 750,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          PageRouteBuilder(
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) =>
+                                    RewardDetailsPage(
+                                      reward: reward,
+                                      userPoints: 750,
+                                      onClaimed: updatePoints,
+                                    ),
+                            transitionsBuilder:
+                                (
+                                  context,
+                                  animation,
+                                  secondaryAnimation,
+                                  child,
+                                ) {
+                                  return SlideTransition(
+                                    position: animation.drive(
+                                      Tween(
+                                        begin: const Offset(1.0, 0.0),
+                                        end: Offset.zero,
+                                      ).chain(
+                                        CurveTween(curve: Curves.easeInOut),
+                                      ),
+                                    ),
+                                    child: child,
+                                  );
+                                },
+                            transitionDuration: const Duration(
+                              milliseconds: 300,
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-
-          allRewards.isEmpty
-              ? Container(
-                  height: 100,
-                  alignment: Alignment.center,
-                  child: Text(
-                    'No rewards available.',
-                    style: TextStyle(color: Colors.grey[600], fontSize: 16),
-                  ),
-                )
-              : SizedBox(
-                  height: 225,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    physics: const BouncingScrollPhysics(),
-                    itemCount: allRewards.length,
-                    itemBuilder: (context, index) {
-                      final reward = allRewards[index];
-                      return RewardCard(
-                        reward: reward,
-                        userPoints: 750,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            PageRouteBuilder(
-                              pageBuilder:
-                                  (context, animation, secondaryAnimation) =>
-                                      RewardDetailsPage(
-                                        reward: reward,
-                                        userPoints: 750,
-                                        onClaimed: updatePoints,
-                                      ),
-                              transitionsBuilder:
-                                  (
-                                    context,
-                                    animation,
-                                    secondaryAnimation,
-                                    child,
-                                  ) {
-                                    return SlideTransition(
-                                      position: animation.drive(
-                                        Tween(
-                                          begin: const Offset(1.0, 0.0),
-                                          end: Offset.zero,
-                                        ).chain(
-                                          CurveTween(curve: Curves.easeInOut),
-                                        ),
-                                      ),
-                                      child: child,
-                                    );
-                                  },
-                              transitionDuration: const Duration(
-                                milliseconds: 300,
-                              ),
-                            ),
-                          );
-                        },
-                      );
-                    },
-                  ),
-                ),
-        ],
-      ),
+      ],
     );
   }
 }

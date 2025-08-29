@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/pages/campaign/cards/EventCard.dart';
 import 'package:frontend/pages/campaign/event_list.dart';
 
-// ✅ Single Event Model
+
 class Event {
   final String title;
   final String description;
@@ -23,7 +23,7 @@ class Event {
   });
 }
 
-// --- Main Events Section (Upcoming or Nearby) ---
+
 class Events extends StatelessWidget {
   final String type; // "upcoming" or "nearby"
   Events({super.key, required this.type});

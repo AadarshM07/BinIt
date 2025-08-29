@@ -48,10 +48,6 @@ class MajorEventsSection extends StatelessWidget {
                 color: Colors.black87,
               ),
             ),
-            TextButton(
-              onPressed: () {},
-              child: const Text('View All'),
-            ),
           ],
         ),
         const SizedBox(height: 16),
