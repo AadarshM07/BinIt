@@ -24,14 +24,14 @@ class Reward {
 
 
 class RewardsPage extends StatefulWidget {
-  const RewardsPage({super.key});
-
+  final int userPoints;
+  final Function(int) updateUserPoints;
+  const RewardsPage({super.key,required this.updateUserPoints,required this.userPoints});
   @override
   State<RewardsPage> createState() => _RewardsPageState();
 }
 
 class _RewardsPageState extends State<RewardsPage> with TickerProviderStateMixin {
-  int userPoints = 750;
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
 
@@ -55,9 +55,7 @@ class _RewardsPageState extends State<RewardsPage> with TickerProviderStateMixin
   }
 
   void updatePoints(int newPoints) {
-    setState(() {
-      userPoints = newPoints;
-    });
+    widget.updateUserPoints.call(newPoints);
     HapticFeedback.lightImpact();
   }
 
@@ -200,7 +198,7 @@ class _RewardsPageState extends State<RewardsPage> with TickerProviderStateMixin
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            "$userPoints",
+                            widget.userPoints.toString(),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 32,
@@ -259,7 +257,7 @@ class _RewardsPageState extends State<RewardsPage> with TickerProviderStateMixin
                     final reward = rewards[index];
                     return RewardCard(
                       reward: reward,
-                      userPoints: userPoints,
+                      userPoints: widget.userPoints,
                       onTap: () {
                         Navigator.push(
                           context,
@@ -267,7 +265,7 @@ class _RewardsPageState extends State<RewardsPage> with TickerProviderStateMixin
                             pageBuilder: (context, animation, secondaryAnimation) =>
                                 RewardDetailsPage(
                                   reward: reward,
-                                  userPoints: userPoints,
+                                  userPoints: widget.userPoints,
                                   onClaimed: updatePoints,
                                 ),
                             transitionsBuilder: (context, animation, secondaryAnimation, child) {

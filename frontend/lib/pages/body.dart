@@ -12,10 +12,11 @@ class Campaigns extends StatefulWidget {
   State<Campaigns> createState() => _CampaignsState();
 }
 
+
+
 class _CampaignsState extends State<Campaigns> {
   int _selectedIndex = 0;
 
-  // ✅ User instance
   final User _user = User(
     name: "Rohith K Pradeep",
     username: "pinjinx",
@@ -27,21 +28,33 @@ class _CampaignsState extends State<Campaigns> {
     profileImage: "https://i.pravatar.cc/150?img=3", // dummy pic
   );
 
+  int userPoints = 750;
+
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
   }
 
+  int updateUserPoints(int val){
+    setState(() {
+      userPoints = val;
+    });
+    return userPoints;
+  }
+
+
+
+
   @override
   Widget build(BuildContext context) {
     // ✅ Must be inside build so it can use `_user`
     final List<Widget> widgetOptions = <Widget>[
-      const EventsPage(),
+      EventsPage(userPoints: userPoints,),
       const LeaderboardPage(),
       //TODO: Change it to map page
       const LeaderboardPage(),
-      RewardsPage(),
+      RewardsPage(userPoints: userPoints,updateUserPoints: updateUserPoints,),
       ProfilePage(user: _user),
     ];
 

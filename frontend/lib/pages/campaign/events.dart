@@ -9,7 +9,8 @@ import 'package:frontend/pages/rewards/rewardList.dart';
 
 
 class EventsPage extends StatefulWidget {
-  const EventsPage({super.key});
+  final int userPoints;
+  const EventsPage({super.key,required this.userPoints});
 
   @override
   State<EventsPage> createState() => _EventsPageState();
@@ -197,7 +198,7 @@ class _EventsPageState extends State<EventsPage>
                 runSpacing: 4.0,
                 alignment: WrapAlignment.end,
                 children: [
-                  _buildStatChip(Icons.stars, '3102'),
+                  _buildStatChip(Icons.stars, widget.userPoints.toString()),
                   _buildStatChip(Icons.trending_up, '1233'),
                 ],
               ),
