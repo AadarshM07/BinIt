@@ -39,12 +39,19 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'rest_framework.authtoken',
     'waste_app',
     "django.contrib.gis",
     "users",
     "shop",
     "events",
 ]
+
+REST_FRAMEWORK = {  
+    'DEFAULT_AUTHENTICATION_CLASSES': [  
+        'rest_framework.authentication.TokenAuthentication',  
+    ],  
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
