@@ -11,19 +11,22 @@ from rest_framework.decorators import api_view
 def create_event(request):
     try:
         data=json.loads(request)
-        if not all(i in data for i in ["name", "sponsored_by", "location"]):
+        if not all(i in data for i in ["title", "sponsored_by", "location", "description", "start_date", "end_date", "cover"]):
             return JsonResponse({'error': 'Missing required fields'}, status=400)
         latitude = data['location']['latitude']
         longitude = data['location']['longitude']
         accuracy = data['location']['accuracy']
+        cover = request.FILES.get("cover")
         Event.objects.create(
-            name=data['name'], 
+            title=data['title'], 
+            description=data['description'],
+            cover=cover,
             sponsored_by=data['sponsored_by'], 
             latitude=latitude, 
             longitude=longitude, 
             accuracy=accuracy,
             start_date=data['start_date'],
-            time_period=data['time_period']
+            end_data=data['end_data']
         )
         return JsonResponse({'Success': 'Created event'}, status=200)
     except Exception as e:
