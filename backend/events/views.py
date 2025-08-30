@@ -2,7 +2,7 @@ from django.shortcuts import render
 import json
 from django.http import JsonResponse
 from events.models import Event
-from users.models import User
+from users.models import CustomUser
 import random
 from rest_framework.decorators import api_view
 
@@ -38,7 +38,7 @@ def register_to_event(request):
         data = json.loads(request)
         if not all(i in data for i in ['username', 'event_name']):
             return JsonResponse({'error': 'Missing required fields'}, status=400)
-        member = User.objects.get(username = data['username'])
+        member = CustomUser.objects.get(username = data['username'])
         event = Event.objects.get(name=data['event_name'])
         event.members.add(member)
         event.save()

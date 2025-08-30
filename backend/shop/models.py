@@ -1,5 +1,5 @@
 from django.db import models
-from users.models import User
+from users.models import CustomUser
 
 # Create your models here.
 class Reward(models.Model):
@@ -8,4 +8,4 @@ class Reward(models.Model):
     name = models.CharField(max_length=255)
     description = models.TextField()
     price = models.IntegerField()
-    sponsor = models.ManyToManyField(User)
+    sponsor = models.ManyToManyField(CustomUser)
