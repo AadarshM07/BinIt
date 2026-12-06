@@ -28,7 +28,7 @@ class _AuthPageState extends State<AuthPage> {
     if (showSignInPage) {
       return SignInPage(onTap: toggleScreens, authoriseUser: authoriseUser,);
     } else {
-      return SignUpPage(onTap: toggleScreens,authentcateUser: authoriseUser,);
+      return SignUpPage(onTap: toggleScreens, authenticateUser: authoriseUser,);
     }
   }
 }
